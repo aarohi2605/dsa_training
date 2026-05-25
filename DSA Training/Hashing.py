@@ -1,0 +1,20 @@
+class HashTable:
+    def __init__(self,size):
+        self.size = size
+        self.table = [[] for _ in range(size)]
+
+    def hash_function(self,key):
+        return key%self.size
+    
+    def insert(self,key):
+        index = self.hash_function(key)
+        self.table[index].append(key)
+
+    def display(self):
+        print(self.table)
+
+H=HashTable(10)
+H.insert(15)
+H.insert(25)
+H.insert(35)
+H.display()
